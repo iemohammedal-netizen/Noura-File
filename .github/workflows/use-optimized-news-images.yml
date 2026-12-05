@@ -1,32 +1,10 @@
-name: Use optimized announcement images
-
+name: Use optimized announcement images (disabled)
 on:
-  push:
-    branches: [main]
-
+  workflow_dispatch:
 permissions:
-  contents: write
-
+  contents: read
 jobs:
-  update:
+  disabled:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Update announcement image paths
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          p=Path("index.html")
-          s=p.read_text(encoding="utf-8")
-          s=s.replace("assets/news-future.webp","assets/news-future.jpg")
-          s=s.replace("assets/news-impact.webp","assets/news-impact.jpg")
-          p.write_text(s,encoding="utf-8")
-          PY
-      - name: Commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git diff --cached --quiet && exit 0
-          git commit -m "Use optimized announcement images"
-          git push
+      - run: echo "Disabled to preserve full-resolution JPEG announcement originals."
