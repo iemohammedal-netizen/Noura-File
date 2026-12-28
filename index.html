@@ -1208,7 +1208,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAdLight
 <script>
 /* الشريط المتحرك: أبرز 8 إعلانات سارية فقط، والضغط على العنوان يفتح الإعلان */
 document.addEventListener('DOMContentLoaded',function(){const sets=document.querySelectorAll('.news-ticker-set'),track=document.querySelector('.news-ticker-track');const list=PROGRAMS.filter(p=>!pgOver(p)).slice(0,8);if(!list.length||sets.length<2)return;sets.forEach((set,n)=>{set.innerHTML=list.map(p=>`<button type="button" class="news-ticker-item" data-prog="${p.id}"${n?' tabindex="-1"':''}>${p.t}</button>`).join('');if(n)set.setAttribute('aria-hidden','true');});
-const pace=()=>{track.style.animationDuration=Math.max(30,sets[0].offsetWidth/26)+'s';};pace();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pace);});
+const pace=()=>{track.style.animationDuration=Math.max(60,sets[0].offsetWidth/13)+'s';};pace();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pace);});
 </script>
 <!-- Banner -->
 <section style="padding-top:10px">
